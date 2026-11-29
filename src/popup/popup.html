@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Clavimago</title>
+  <script src="../shared/ui-localizer.js"></script>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <p class="note" data-i18n="noteText">The iPhone camera sends the text of a non-URL QR code to a web search when tapped.</p>
+  <textarea id="text" rows="4" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Enter text for the QR code (Ctrl+Enter to create)" autofocus></textarea>
+  <div class="buttons">
+    <button id="create" type="button" class="primary" data-i18n="createButton">Create</button>
+    <button id="clear" type="button" data-i18n="clearButton">Clear</button>
+  </div>
+  <p id="error" class="error" role="alert" hidden></p>
+  <canvas id="qr" hidden></canvas>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../shared/qr.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

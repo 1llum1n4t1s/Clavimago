@@ -1,0 +1,27 @@
+{
+  "name": "clavimago",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "packageManager": "bun@1.4.5",
+  "description": "Chrome extension that turns typed text into a QR code for a phone camera",
+  "scripts": {
+    "deps": "bun scripts/Install-Dependencies.mjs",
+    "test": "bun test src/shared/qr.test.js",
+    "generate-icons": "bun scripts/generate-icons.js",
+    "generate-screenshots": "bun webstore/vitrina/vitrina.mjs generate"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "puppeteer": "25.18.1",
+    "sharp": "^0.35.5"
+  },
+  "keywords": [
+    "chrome-extension",
+    "qr-code"
+  ],
+  "author": "ゆろち",
+  "license": "MIT",
+  "trustedDependencies": [
+    "sharp"
+  ]
+}

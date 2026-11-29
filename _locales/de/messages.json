@@ -1,0 +1,12 @@
+{
+  "appName": { "message": "Clavimago" },
+  "appDescription": { "message": "Wandelt eingegebenen Text in einen QR-Code um (zum Übertragen von Text vom PC aufs Smartphone)." },
+  "noteText": { "message": "Die iPhone-Kamera sendet den Text eines QR-Codes, der keine URL ist, beim Antippen an eine Websuche." },
+  "inputPlaceholder": { "message": "Text für den QR-Code eingeben (Strg+Eingabe zum Erstellen)" },
+  "createButton": { "message": "Erstellen" },
+  "clearButton": { "message": "Löschen" },
+  "errorEmpty": { "message": "Es wurde kein Text eingegeben." },
+  "errorTooLong": { "message": "Der Text ist zu lang für einen QR-Code. Bitte kürzen Sie ihn." },
+  "kagayoiSupportContact": { "message": "Support kontaktieren" },
+  "kagayoiSupportRate": { "message": "Bitte bewerten Sie uns!" }
+}

@@ -1,0 +1,8 @@
+.claude/
+.playwright-cli/
+node_modules/
+icons/icon-*.png
+temp-build/
+# ストア画像の生成物（bun --bun run generate-screenshots が作る）
+webstore/images/
+*.zip

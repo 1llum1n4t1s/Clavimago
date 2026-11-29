@@ -1,0 +1,12 @@
+{
+  "appName": { "message": "Clavimago" },
+  "appDescription": { "message": "将输入的文字生成 QR 码并显示（用于把文字从电脑传到手机）。" },
+  "noteText": { "message": "点按非网址文字的 QR 码时，iPhone 自带相机会将其发送到网页搜索。" },
+  "inputPlaceholder": { "message": "输入要生成 QR 码的文字（按 Ctrl+Enter 生成）" },
+  "createButton": { "message": "生成" },
+  "clearButton": { "message": "清除" },
+  "errorEmpty": { "message": "尚未输入文字。" },
+  "errorTooLong": { "message": "文字太长，无法生成 QR 码，请缩短后重试。" },
+  "kagayoiSupportContact": { "message": "联系支持" },
+  "kagayoiSupportRate": { "message": "请给我们评分！" }
+}

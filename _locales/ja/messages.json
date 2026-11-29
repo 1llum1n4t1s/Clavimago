@@ -1,0 +1,12 @@
+{
+  "appName": { "message": "Clavimago" },
+  "appDescription": { "message": "入力した文字を QR コードにして表示します（PC からスマートフォンへ文字を渡す用）。" },
+  "noteText": { "message": "iPhone の標準カメラは、URL 以外の文字の QR をタップすると Web 検索に送ります。" },
+  "inputPlaceholder": { "message": "QR にしたい文字を入力（Ctrl+Enter で作成）" },
+  "createButton": { "message": "作成" },
+  "clearButton": { "message": "消去" },
+  "errorEmpty": { "message": "文字が入力されていません。" },
+  "errorTooLong": { "message": "文字が長すぎて QR コードにできません。短くしてください。" },
+  "kagayoiSupportContact": { "message": "お問い合わせ" },
+  "kagayoiSupportRate": { "message": "評価をお願いします！" }
+}

@@ -1,0 +1,194 @@
+{
+  "brand": "Clavimago",
+  "icon": "icons/icon.svg",
+  "extensionDir": ".",
+  "palette": { "primary": "#3B7DDD", "secondary": "#FF9A3D" },
+  "locales": ["en", "ja", "zh_CN", "zh_TW", "ko", "es", "fr", "de", "pt_BR"],
+  "captures": [
+    { "id": "popup-url", "kind": "popup", "page": "src/popup/popup.html" },
+    { "id": "popup-text", "kind": "popup", "page": "src/popup/popup.html" }
+  ],
+  "slides": [
+    {
+      "layout": "hero",
+      "capture": "popup-url",
+      "tagline": {
+        "en": "Type text on your PC,\nscan it with your phone",
+        "ja": "PC で入力した文字を、\nスマホのカメラで受け取る",
+        "zh_CN": "在电脑上输入文字，\n用手机扫码接收",
+        "zh_TW": "在電腦上輸入文字，\n用手機掃描接收",
+        "ko": "PC에서 입력한 글자를\n휴대폰 카메라로 받으세요",
+        "es": "Escribe texto en el PC\ny escanéalo con el móvil",
+        "fr": "Saisissez du texte sur le PC,\nscannez-le avec le mobile",
+        "de": "Text am PC eingeben,\nmit dem Handy scannen",
+        "pt_BR": "Digite o texto no PC\ne escaneie com o celular"
+      },
+      "chips": [
+        {
+          "en": "One click to QR",
+          "ja": "ワンクリックで QR に",
+          "zh_CN": "一键生成 QR 码",
+          "zh_TW": "一鍵產生 QR 碼",
+          "ko": "클릭 한 번으로 QR 생성",
+          "es": "Un clic y listo el QR",
+          "fr": "Un clic, un code QR",
+          "de": "Mit einem Klick zum QR-Code",
+          "pt_BR": "QR code em um clique"
+        },
+        {
+          "en": "No permissions",
+          "ja": "権限なし",
+          "zh_CN": "无需任何权限",
+          "zh_TW": "不需任何權限",
+          "ko": "권한 없음",
+          "es": "Sin permisos",
+          "fr": "Aucune autorisation",
+          "de": "Keine Berechtigungen",
+          "pt_BR": "Sem permissões"
+        },
+        {
+          "en": "Nothing saved or sent",
+          "ja": "保存も送信もしない",
+          "zh_CN": "不保存、不联网",
+          "zh_TW": "不儲存、不連網",
+          "ko": "저장도 전송도 없음",
+          "es": "Nada se guarda ni se envía",
+          "fr": "Rien n’est stocké ni envoyé",
+          "de": "Nichts gespeichert oder gesendet",
+          "pt_BR": "Nada é salvo ou enviado"
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "capture": "popup-text",
+      "kicker": {
+        "en": "Any text",
+        "ja": "どんな文字も",
+        "zh_CN": "任意文字",
+        "zh_TW": "任何文字",
+        "ko": "어떤 글자든",
+        "es": "Cualquier texto",
+        "fr": "Tout texte",
+        "de": "Jeder Text",
+        "pt_BR": "Qualquer texto"
+      },
+      "title": {
+        "en": "Multiple lines,\nany language",
+        "ja": "複数行も日本語も、\nそのまま QR に",
+        "zh_CN": "多行文字、中文\n都能直接转成 QR 码",
+        "zh_TW": "多行文字、中文\n都能直接轉成 QR 碼",
+        "ko": "여러 줄도 한글도\n그대로 QR로",
+        "es": "Varias líneas,\ncualquier idioma",
+        "fr": "Plusieurs lignes,\ntoutes les langues",
+        "de": "Mehrere Zeilen,\njede Sprache",
+        "pt_BR": "Várias linhas,\nqualquer idioma"
+      },
+      "body": {
+        "en": "Enter text and press Create (Ctrl+Enter also works) to show an easy-to-scan QR code.",
+        "ja": "文字を入力して「作成」（Ctrl+Enter でも可）を押すと、読み取りやすい QR コードが表示されます。",
+        "zh_CN": "输入文字并点击“生成”（也可按 Ctrl+Enter），即可显示易于扫描的 QR 码。",
+        "zh_TW": "輸入文字並按下「產生」（也可按 Ctrl+Enter），即可顯示容易掃描的 QR 碼。",
+        "ko": "글자를 입력하고 '만들기'(Ctrl+Enter도 가능)를 누르면 읽기 쉬운 QR 코드가 표시됩니다.",
+        "es": "Escribe el texto y pulsa «Crear» (también Ctrl+Enter) para ver un código QR fácil de escanear.",
+        "fr": "Saisissez le texte et cliquez sur « Créer » (ou Ctrl+Entrée) pour afficher un code QR facile à scanner.",
+        "de": "Text eingeben und auf „Erstellen“ klicken (oder Strg+Eingabe) – schon erscheint ein gut lesbarer QR-Code.",
+        "pt_BR": "Digite o texto e clique em “Criar” (ou Ctrl+Enter) para ver um código QR fácil de escanear."
+      },
+      "bullets": [
+        {
+          "en": "Clear text and code with one button",
+          "ja": "「消去」で文字と QR をまとめて消去",
+          "zh_CN": "点击“清除”即可一并清除文字和 QR 码",
+          "zh_TW": "按「清除」即可一併清除文字與 QR 碼",
+          "ko": "'지우기'로 글자와 QR을 한 번에 삭제",
+          "es": "«Borrar» elimina el texto y el QR de una vez",
+          "fr": "« Effacer » supprime le texte et le code d’un coup",
+          "de": "„Löschen“ entfernt Text und QR-Code auf einmal",
+          "pt_BR": "“Limpar” apaga o texto e o QR de uma vez"
+        },
+        {
+          "en": "Clear messages for empty or too-long text",
+          "ja": "空欄や長すぎる文字はメッセージでお知らせ",
+          "zh_CN": "未输入或文字过长时会给出提示",
+          "zh_TW": "未輸入或文字過長時會顯示提示",
+          "ko": "비어 있거나 너무 길면 안내 메시지 표시",
+          "es": "Avisa si el texto está vacío o es demasiado largo",
+          "fr": "Un message signale un texte vide ou trop long",
+          "de": "Hinweis bei leerem oder zu langem Text",
+          "pt_BR": "Avisa quando o texto está vazio ou longo demais"
+        },
+        {
+          "en": "Runs entirely on your PC",
+          "ja": "すべて PC の中だけで動作",
+          "zh_CN": "全部在本机运行",
+          "zh_TW": "全部在本機執行",
+          "ko": "모든 처리는 PC 안에서",
+          "es": "Todo funciona en tu PC",
+          "fr": "Tout reste sur votre PC",
+          "de": "Alles läuft lokal auf deinem PC",
+          "pt_BR": "Tudo roda no seu PC"
+        }
+      ]
+    },
+    {
+      "layout": "steps",
+      "title": {
+        "en": "Three steps to your phone",
+        "ja": "3 ステップでスマホへ",
+        "zh_CN": "三步发送到手机",
+        "zh_TW": "三步傳到手機",
+        "ko": "3단계로 휴대폰에 전달",
+        "es": "Tres pasos hasta tu móvil",
+        "fr": "Trois étapes jusqu’au mobile",
+        "de": "In drei Schritten aufs Handy",
+        "pt_BR": "Três passos até o celular"
+      },
+      "steps": [
+        {
+          "title": { "en": "Open", "ja": "開く", "zh_CN": "打开", "zh_TW": "開啟", "ko": "열기", "es": "Abrir", "fr": "Ouvrir", "de": "Öffnen", "pt_BR": "Abrir" },
+          "body": {
+            "en": "Click the Clavimago icon on the toolbar.",
+            "ja": "ツールバーの Clavimago のアイコンをクリックします。",
+            "zh_CN": "点击工具栏上的 Clavimago 图标。",
+            "zh_TW": "點選工具列上的 Clavimago 圖示。",
+            "ko": "도구 모음의 Clavimago 아이콘을 클릭합니다.",
+            "es": "Haz clic en el icono de Clavimago de la barra de herramientas.",
+            "fr": "Cliquez sur l’icône Clavimago dans la barre d’outils.",
+            "de": "Klicke in der Symbolleiste auf das Clavimago-Symbol.",
+            "pt_BR": "Clique no ícone do Clavimago na barra de ferramentas."
+          }
+        },
+        {
+          "title": { "en": "Type", "ja": "入力", "zh_CN": "输入", "zh_TW": "輸入", "ko": "입력", "es": "Escribir", "fr": "Saisir", "de": "Eingeben", "pt_BR": "Digitar" },
+          "body": {
+            "en": "Enter your text and press Create.",
+            "ja": "文字を入力して「作成」を押します。",
+            "zh_CN": "输入文字并点击“生成”。",
+            "zh_TW": "輸入文字並按下「產生」。",
+            "ko": "글자를 입력하고 '만들기'를 누릅니다.",
+            "es": "Escribe el texto y pulsa «Crear».",
+            "fr": "Saisissez le texte et cliquez sur « Créer ».",
+            "de": "Gib den Text ein und klicke auf „Erstellen“.",
+            "pt_BR": "Digite o texto e clique em “Criar”."
+          }
+        },
+        {
+          "title": { "en": "Scan", "ja": "読み取る", "zh_CN": "扫描", "zh_TW": "掃描", "ko": "스캔", "es": "Escanear", "fr": "Scanner", "de": "Scannen", "pt_BR": "Escanear" },
+          "body": {
+            "en": "Point your phone camera at the QR code.",
+            "ja": "スマートフォンのカメラで QR コードを読み取ります。",
+            "zh_CN": "用手机相机对准 QR 码。",
+            "zh_TW": "用手機相機對準 QR 碼。",
+            "ko": "휴대폰 카메라로 QR 코드를 비춥니다.",
+            "es": "Apunta la cámara del móvil al código QR.",
+            "fr": "Pointez l’appareil photo du mobile vers le code QR.",
+            "de": "Richte die Handykamera auf den QR-Code.",
+            "pt_BR": "Aponte a câmera do celular para o código QR."
+          }
+        }
+      ]
+    }
+  ],
+  "tiles": { "tagline": "Text to QR, from PC to phone", "capture": "popup-url" }
+}

@@ -1,0 +1,26 @@
+Clavimago is a Chrome extension that turns the text you type into a QR code.
+Pass text from your PC to your phone by scanning the code with its camera.
+
+■ Features
+
+・Text to QR code
+  Enter multi-line text and press "Create" (or Ctrl+Enter) to show a QR code that is large and has a quiet margin, so it is easy to scan.
+  Text containing Japanese and other non-ASCII characters is supported.
+
+・Easy to clear
+  "Clear" removes the entered text and the QR code together.
+
+・Error messages
+  You are told when the input is empty or too long to fit in a QR code.
+
+・Lightweight and privacy-friendly
+  No permissions are used. The text you enter is not saved, and nothing is sent anywhere.
+
+■ How to use
+
+1. Click the Clavimago icon on the toolbar
+2. Enter the text and press "Create"
+3. Scan the QR code with your phone's camera
+
+■ Note
+The iPhone camera sends the text of a non-URL QR code to a web search when tapped.
