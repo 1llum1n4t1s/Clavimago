@@ -1,6 +1,6 @@
 {
   "name": "clavimago",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "commonjs",
   "packageManager": "bun@1.4.5",
   "description": "Chrome extension that turns typed text into a QR code for a phone camera",
