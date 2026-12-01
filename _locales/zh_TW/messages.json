@@ -7,6 +7,7 @@
   "clearButton": { "message": "清除" },
   "keyCtrl": { "message": "Ctrl" },
   "keyEnter": { "message": "Enter" },
+  "qrPlaceholder": { "message": "QR 碼將顯示在這裡" },
   "errorEmpty": { "message": "尚未輸入文字。" },
   "errorTooLong": { "message": "文字太長，無法產生 QR 碼，請縮短後再試。" },
   "kagayoiSupportContact": { "message": "聯絡支援" },

@@ -7,6 +7,7 @@
   "clearButton": { "message": "Löschen" },
   "keyCtrl": { "message": "Strg" },
   "keyEnter": { "message": "Eingabe" },
+  "qrPlaceholder": { "message": "Hier erscheint Ihr QR-Code" },
   "errorEmpty": { "message": "Es wurde kein Text eingegeben." },
   "errorTooLong": { "message": "Der Text ist zu lang für einen QR-Code. Bitte kürzen Sie ihn." },
   "kagayoiSupportContact": { "message": "Support kontaktieren" },

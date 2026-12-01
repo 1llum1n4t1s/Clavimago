@@ -49,6 +49,8 @@ async function typeAndCreate({ page, cap }, text) {
   }, text);
   await page.click("#create");
   await page.waitForSelector("#qr:not([hidden])", { timeout: 10000 });
+  // QR のフェード（160ms）が終わってから撮る
+  await new Promise((resolve) => setTimeout(resolve, 300));
   const height = await page.evaluate(() => Math.ceil(Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height)));
   const viewport = page.viewport();
   await page.setViewport({ ...viewport, height: Math.min(height, cap.maxHeight ?? 600) });

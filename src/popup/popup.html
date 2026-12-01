@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <title>Clavimago</title>
+  <meta name="color-scheme" content="light dark">
   <script src="../shared/ui-localizer.js"></script>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <p class="note" data-i18n="noteText">The iPhone camera sends the text of a non-URL QR code to a web search when tapped.</p>
+  <header class="brand">Clavimago</header>
+  <div class="note">
+    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <span data-i18n="noteText">The iPhone camera sends the text of a non-URL QR code to a web search when tapped.</span>
+  </div>
   <textarea id="text" rows="4" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Text for the QR code" autofocus></textarea>
   <div class="buttons">
     <button id="create" type="button" class="primary" aria-keyshortcuts="Control+Enter"><span data-i18n="createButton">Create</span><span class="keys" aria-hidden="true"><kbd data-i18n="keyCtrl">Ctrl</kbd><kbd data-i18n="keyEnter">Enter</kbd></span></button>
     <button id="clear" type="button" data-i18n="clearButton">Clear</button>
   </div>
-  <p id="error" class="error" role="alert" hidden></p>
-  <canvas id="qr" hidden></canvas>
+  <p id="error" class="error" role="alert" hidden><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span id="error-text"></span></p>
+  <div class="qr-card">
+    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+    <p id="qr-placeholder" class="placeholder" data-i18n="qrPlaceholder">Your QR code appears here</p>
+    <canvas id="qr" hidden></canvas>
+  </div>
   <script src="../vendor/qrcode.js"></script>
   <script src="../shared/qr.js"></script>
   <script src="popup.js"></script>
