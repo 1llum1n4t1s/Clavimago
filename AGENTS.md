@@ -32,7 +32,7 @@ pwsh -NoProfile -File scripts/Test-PublishCws.ps1 -WorkDirectory <一時置き�
 git diff --check
 ```
 
-ストア画像は Chrome（puppeteer。ブラウザ本体はダウンロードしない。キャッシュ `D:\Claude\Caches\puppeteer`）で撮る。Chrome を起動するスクリプトは `webstore/vitrina/` の起動処理を使い、userDataDir 未指定の起動を作らない。
+ストア画像は Chrome（puppeteer。ブラウザ本体はダウンロードしない。puppeteer 既定の Chrome for Testing（キャッシュ `D:\Claude\Caches\puppeteer`）が無ければインストール済みの Chrome を自動で使う。`PUPPETEER_EXECUTABLE_PATH` を指定すればそれが優先）で撮る。Chrome を起動するスクリプトは `webstore/vitrina/` の起動処理を使い、userDataDir 未指定の起動を作らない。
 
 ## パッケージング
 
