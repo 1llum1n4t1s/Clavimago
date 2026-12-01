@@ -8,9 +8,9 @@
 </head>
 <body>
   <p class="note" data-i18n="noteText">The iPhone camera sends the text of a non-URL QR code to a web search when tapped.</p>
-  <textarea id="text" rows="4" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Enter text for the QR code (Ctrl+Enter to create)" autofocus></textarea>
+  <textarea id="text" rows="4" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Text for the QR code" autofocus></textarea>
   <div class="buttons">
-    <button id="create" type="button" class="primary" data-i18n="createButton">Create</button>
+    <button id="create" type="button" class="primary" aria-keyshortcuts="Control+Enter"><span data-i18n="createButton">Create</span><span class="keys" aria-hidden="true"><kbd data-i18n="keyCtrl">Ctrl</kbd><kbd data-i18n="keyEnter">Enter</kbd></span></button>
     <button id="clear" type="button" data-i18n="clearButton">Clear</button>
   </div>
   <p id="error" class="error" role="alert" hidden></p>

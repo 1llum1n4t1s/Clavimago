@@ -11,7 +11,7 @@
 | `manifest.json` | `action.default_popup` と `__MSG_*__` の名前・説明を定義する。`default_locale` は `en`。アイコン（16・48・128）は `icons/icon-*.png` を `icons` と `action.default_icon` に設定する（PNG は `icons/icon.svg` から `bun run generate-icons` で生成）。 |
 | `_locales/<locale>/messages.json` | 拡張の名前・説明、ポップアップの文言、エラー文言、共通キー（`kagayoiSupportContact` / `kagayoiSupportRate`）。9 言語でキー集合と順序を揃える。 |
 | `src/shared/ui-localizer.js` | Kagayoi.Support が正本の共通ローカライザの逐語コピー（編集しない）。`<html lang>` の設定と `data-i18n` の置換を担う。 |
-| `src/popup/` | 入力欄・「作成」「消去」ボタン・QR 表示・エラー表示・注意書き。HTML の初期文言は en と同文の英語で、`Localizer` が `data-i18n` / `data-i18n-attr` を置換し `lang` を設定する。フォントはシステムフォントのみで、`popup.css` の `--sans` を `:root:lang(zh-CN / zh-TW / ko)` で切り替える。インラインスクリプトは使わない。 |
+| `src/popup/` | 入力欄・「作成」「消去」ボタン・QR 表示・エラー表示・注意書き。HTML の初期文言は en と同文の英語で、`Localizer` が `data-i18n` / `data-i18n-attr` を置換し `lang` を設定する。「作成」ボタンはラベルを `<span data-i18n>` で包み、右に Ctrl+Enter のキー表示（`<kbd>`、`keyCtrl` / `keyEnter`、`aria-hidden`）を置く（`ui-localizer` が `data-i18n` 要素の textContent を置換するため、ボタン自体には `data-i18n` を付けない）。フォントはシステムフォントのみで、`popup.css` の `--sans` を `:root:lang(zh-CN / zh-TW / ko)` で切り替える。インラインスクリプトは使わない。 |
 | `webstore/` | ストア掲載文（`store-listing*.txt`）と、vitrina によるストア画像の生成設定（`store-assets.json`・`store-assets.steps.mjs`）。配布物には含めない。 |
 | `scripts/Publish-Cws.ps1` ほか | Chrome ウェブストアへの公開処理（`CwsPublisher.cs`・`Test-PublishCws.ps1`）。`publish.yml`（タグでアップロード）と `cws-submit.yml`（手動で申請）が使う。 |
 | `src/shared/qr.js` | QR 行列の生成（UTF-8 バイトモード、誤り訂正 M、型番自動）と RGBA 描画（余白 4 モジュール、整数倍拡大）。空入力・容量超過は `QrInputError`（コードで `errorEmpty` / `errorTooLong`）。ブラウザでは `globalThis.ClavimagoQr`、テストでは `module.exports`。 |

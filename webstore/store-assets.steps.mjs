@@ -33,7 +33,7 @@ async function loadInLocale({ page, locale, session }) {
     // 字形はロケールの lang で選ばせる（popup.html は lang="ja" 固定のため、撮影では実利用の言語に合わせる）
     document.documentElement.lang = lang;
     await document.fonts.ready;
-    return { create: document.getElementById("create").textContent, clear: document.getElementById("clear").textContent, placeholder: document.getElementById("text").placeholder };
+    return { create: document.querySelector("#create [data-i18n='createButton']").textContent, clear: document.getElementById("clear").textContent, placeholder: document.getElementById("text").placeholder };
   }, tag);
   if (state.create !== flat.createButton || state.clear !== flat.clearButton || state.placeholder !== flat.inputPlaceholder) {
     throw new Error(`popup の文言が ${locale} になっていません: ${JSON.stringify(state)}`);
