@@ -8,15 +8,19 @@
     "deps": "bun scripts/Install-Dependencies.mjs",
     "test": "bun test src/shared/qr.test.js",
     "generate-icons": "bun scripts/generate-icons.js",
+    "build:firefox": "bun scripts/generate-icons.js && bun scripts/Build-Firefox.mjs",
+    "lint:firefox": "web-ext lint --source-dir=firefox-build",
     "generate-screenshots": "bun webstore/vitrina/vitrina.mjs generate"
   },
   "devDependencies": {
     "jsqr": "^1.4.0",
     "puppeteer": "25.19.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "web-ext": "^10.9.0"
   },
   "keywords": [
     "chrome-extension",
+    "firefox-extension",
     "qr-code"
   ],
   "author": "ゆろち",

@@ -34,6 +34,8 @@ git diff --check
 
 ストア画像は Chrome（puppeteer。ブラウザ本体はダウンロードしない。puppeteer 既定の Chrome for Testing（キャッシュ `D:\Claude\Caches\puppeteer`）が無ければインストール済みの Chrome を自動で使う。`PUPPETEER_EXECUTABLE_PATH` を指定すればそれが優先）で撮る。Chrome を起動するスクリプトは `webstore/vitrina/` の起動処理を使い、userDataDir 未指定の起動を作らない。
 
+Firefox 版: `bun --bun run build:firefox`（`firefox-build/` を生成）→ `bun --bun run web-ext lint --source-dir=firefox-build`。`manifest.json`・`manifest.firefox.json`・`package.json` の version は一致させる。
+
 ## パッケージング
 
 `pwsh -NoProfile -File zip.ps1`（Windows）/ `./zip.sh` で `clavimago.zip` を作る。含めるのは `manifest.json`, `_locales/`, `src/`（`*.test.js` 除く）, `icons/`（`icon.svg`・`icons/source/` 除く）。
@@ -41,6 +43,7 @@ git diff --check
 ## リリース・多言語
 
 - リリースや CWS 公開の処理を触る前に [docs/agents/release-process.md](docs/agents/release-process.md) を読む（`/vava` で自動化済み）。
+- Firefox manifest・AMO 登録・掲載情報を扱う前に [docs/agents/firefox-amo.md](docs/agents/firefox-amo.md) を読む。
 - UI文言を変える前に [docs/agents/localization.md](docs/agents/localization.md) を読む（9言語へ同じキーを同じ順で追加）。
 
 ## 制約事項

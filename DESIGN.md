@@ -13,6 +13,7 @@
 | `src/shared/ui-localizer.js` | Kagayoi.Support が正本の共通ローカライザの逐語コピー（編集しない）。`<html lang>` の設定と `data-i18n` の置換を担う。 |
 | `src/popup/` | 入力欄・「作成」（Ctrl+Enter）「消去」ボタン・QR 表示・エラー表示・注意書き。`Localizer` が文言を置換し、QR は白地に黒の整数倍描画で 248px 四方に出す。配色はライト／ダークをカスタムプロパティで切り替え、インラインスクリプトは使わない。詳細は [docs/design/popup-ui.md](docs/design/popup-ui.md)。 |
 | `webstore/` | ストア掲載文（`store-listing*.txt`）と、vitrina によるストア画像の生成設定（`store-assets.json`・`store-assets.steps.mjs`）。配布物には含めない。 |
+| `manifest.firefox.json`・`scripts/Build-Firefox.mjs`・`scripts/Publish-Amo.*` | Firefox 版（gecko id・Firefox 142+・`data_collection_permissions: none`）。`Build-Firefox.mjs` が `firefox-build/` を作り、`publish.yml` の `publish-firefox` job が AMO へ提出する。ソースは Chrome と共有。 |
 | `scripts/Publish-Cws.ps1` ほか | Chrome ウェブストアへの公開処理（`CwsPublisher.cs`・`Test-PublishCws.ps1`）。`publish.yml`（タグでアップロード）と `cws-submit.yml`（手動で申請）が使う。 |
 | `src/shared/qr.js` | QR 行列の生成（UTF-8 バイトモード、誤り訂正 M、型番自動）と RGBA 描画（余白 4 モジュール、整数倍拡大）。空入力・容量超過は `QrInputError`（コードで `errorEmpty` / `errorTooLong`）。ブラウザでは `globalThis.ClavimagoQr`、テストでは `module.exports`。 |
 | `src/vendor/qrcode.js` | qrcode-generator 2.0.4（MIT）の同梱コピー。編集しない。 |

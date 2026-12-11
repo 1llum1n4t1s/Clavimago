@@ -1,0 +1,59 @@
+============================================================
+Firefox AMO Listing (English)
+* For Chrome Web Store, see webstore/store-listing.txt
+* For Japanese, see webstore/store-listing.firefox.ja.txt
+* The Firefox edition sets a minimum version of Firefox 142 via browser_specific_settings.gecko
+============================================================
+
+■ Name (50 chars max)
+Clavimago
+
+■ Summary (250 chars max)
+Turns the text you type into a QR code, so you can pass text from your PC to your phone by scanning it with the camera. No permissions, zero external transmission, zero data collection.
+
+■ Description (16,000 chars max)
+Clavimago is a Firefox add-on that turns the text you type into a QR code.
+Pass text from your PC to your phone by scanning the code with its camera.
+
+■ Features
+
+- Text to QR code
+  Enter multi-line text and press "Create" (or Ctrl+Enter) to show a QR code that is large and has a quiet margin, so it is easy to scan.
+  Text containing Japanese and other non-ASCII characters is supported.
+
+- Easy to clear
+  "Clear" removes the entered text and the QR code together.
+
+- Error messages
+  You are told when the input is empty or too long to fit in a QR code.
+
+- Lightweight and privacy-friendly
+  No permissions are used. The text you enter is not saved, and nothing is sent anywhere.
+
+■ How to use
+
+1. Click the Clavimago icon on the toolbar
+2. Enter the text and press "Create"
+3. Scan the QR code with your phone's camera
+
+■ About the Firefox edition
+It works the same as the Chrome edition, with the same features and the same popup. There are no feature differences on Firefox. Firefox 142 or later is required.
+
+■ Note
+The iPhone camera sends the text of a non-URL QR code to a web search when tapped.
+
+■ Privacy
+Everything runs locally in the browser; there is no communication with external servers and no collection of personal data (data_collection_permissions: none). No permissions or host permissions are used. No remote code is loaded. See docs/privacy-policy.en.md for details (public URL: https://privacy.kagayoi.com/clavimago).
+
+■ License
+MIT License
+
+■ Requirements
+Firefox 142 or later.
+
+■ Category
+Other (category slug: other)
+
+■ Homepage / Support URL
+https://github.com/1llum1n4t1s/Clavimago
+https://github.com/1llum1n4t1s/Clavimago/issues

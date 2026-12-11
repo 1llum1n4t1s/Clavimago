@@ -6,3 +6,8 @@ temp-build/
 # ストア画像の生成物（bun --bun run generate-screenshots が作る）
 webstore/images/
 *.zip
+
+# Firefox AMO ビルド成果物
+firefox-build/
+web-ext-artifacts/
+*.xpi

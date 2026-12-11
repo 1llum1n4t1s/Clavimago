@@ -1,0 +1,59 @@
+============================================================
+Firefox AMO 掲載情報（コピペ用 / 日本語）
+※ Chrome Web Store 用は webstore/store-listing.txt を参照
+※ 英語版は webstore/store-listing.firefox.en.txt を参照
+※ Firefox 版は browser_specific_settings.gecko で動作要件を Firefox 142 以降に設定
+============================================================
+
+■ 名前（50 文字以内）
+Clavimago
+
+■ 概要 / Summary（250 文字以内）
+入力した文字を QR コードにして表示します。PC で入力した文字を、スマートフォンのカメラで読み取って受け渡せます。権限なし・外部送信ゼロ・データ収集ゼロ。
+
+■ 説明（16,000 文字以内）
+入力した文字を QR コードにして表示する Firefox 拡張機能です。
+PC で入力した文字を、スマートフォンのカメラで読み取って受け渡せます。
+
+■ 主な機能
+
+・文字を QR コードにする
+  複数行の文字を入力して「作成」を押す（Ctrl+Enter でも可）と、読み取りやすい大きさ・余白付きの QR コードを表示します。
+  日本語を含む文字にも対応しています。
+
+・かんたんに消去
+  「消去」で入力した文字と QR コードをまとめて消します。
+
+・エラー表示
+  入力が空のときや、文字が長すぎて QR コードにできないときは、その旨を表示します。
+
+・軽量 & プライバシー重視
+  権限は一切使いません。入力した文字は保存せず、外部への通信も行いません。
+
+■ 使い方
+
+1. ツールバーの Clavimago のアイコンをクリックします
+2. QR にしたい文字を入力し、「作成」を押します
+3. 表示された QR コードを、スマートフォンのカメラで読み取ります
+
+■ Firefox 版について
+Chrome 版と同じ機能・同じ画面で動作します。Firefox 向けの機能差はありません。Firefox 142 以降が必要です。
+
+■ ご注意
+iPhone の標準カメラは、URL 以外の文字の QR コードをタップすると Web 検索に送ります。
+
+■ プライバシー
+すべてブラウザー内で完結し、外部サーバーとの通信や個人情報の収集は一切ありません（data_collection_permissions: none）。権限（permissions・host_permissions）も使いません。リモートコードも読み込みません。詳細は docs/privacy-policy.md（公開 URL: https://privacy.kagayoi.com/clavimago）を参照してください。
+
+■ ライセンス
+MIT License
+
+■ 動作環境
+Firefox 142 以降。
+
+■ カテゴリ
+Other（category slug: other）
+
+■ ホームページ / サポート URL
+https://github.com/1llum1n4t1s/Clavimago
+https://github.com/1llum1n4t1s/Clavimago/issues

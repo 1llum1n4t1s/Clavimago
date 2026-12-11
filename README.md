@@ -1,6 +1,6 @@
 # Clavimago
 
-入力した文字を QR コードにして表示する Chrome 拡張機能（Manifest V3）です。PC で入力した文字を、スマートフォンのカメラで読み取って受け渡せます。
+入力した文字を QR コードにして表示する Chrome / Firefox 拡張機能（Manifest V3）です。PC で入力した文字を、スマートフォンのカメラで読み取って受け渡せます。
 
 ## 機能
 
@@ -34,13 +34,17 @@ bun --bun run test
 
 配布用 ZIP は `pwsh -NoProfile -File zip.ps1`（Windows）または `./zip.sh` で作れます。
 
+### Firefox（142 以降）
+
+`bun --bun run build:firefox` で `firefox-build/`（`manifest.firefox.json` を `manifest.json` として配置）を作り、`bun --bun run web-ext lint --source-dir=firefox-build` で検査します。Firefox の `about:debugging` →「このFirefox」→「一時的なアドオンを読み込む」で `firefox-build/manifest.json` を選ぶと試せます。機能・画面は Chrome 版と同じで、Firefox 固有の差はありません（詳細は [docs/agents/firefox-amo.md](docs/agents/firefox-amo.md)）。
+
 ## 権限とプライバシー
 
 権限（permissions・host_permissions）は使いません。入力した文字は QR コードの表示のためにポップアップ内で処理するだけで、保存も送信もしません。外部フォントやリモートのコードも読み込みません。詳しくは[プライバシーポリシー](https://privacy.kagayoi.com/clavimago)（原文は [docs/privacy-policy.md](docs/privacy-policy.md)）を参照してください。
 
 ## 配布
 
-Chrome ウェブストアへの配布は、`main` へ push したあと同じ commit に軽量タグ `vx.y.z` を付けて push すると、GitHub Actions の `publish.yml` が検証済み ZIP を下書きとしてアップロードします。審査への申請は、Dashboard で掲載画像を整えた後に `cws-submit.yml` を手動で実行して行います。ストア掲載用の画像は `bun --bun run generate-screenshots` で `webstore/images/` へ生成します（9 言語×3 枚とタイル 2 枚）。
+Chrome ウェブストアへの配布は、`main` へ push したあと同じ commit に軽量タグ `vx.y.z` を付けて push すると、GitHub Actions の `publish.yml` が検証済み ZIP を下書きとしてアップロードします。審査への申請は、Dashboard で掲載画像を整えた後に `cws-submit.yml` を手動で実行して行います。ストア掲載用の画像は `bun --bun run generate-screenshots` で `webstore/images/` へ生成します（9 言語×3 枚とタイル 2 枚）。同じタグで `publish-firefox` job が Firefox 用 XPI を検証して AMO へ新 version として提出します（初回登録のみ AMO Developer Hub で手動）。
 
 ## 構成
 
