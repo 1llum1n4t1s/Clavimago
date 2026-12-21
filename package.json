@@ -14,9 +14,9 @@
   },
   "devDependencies": {
     "jsqr": "^1.4.0",
-    "puppeteer": "26.1.0",
+    "puppeteer": "26.3.0",
     "sharp": "^0.35.6",
-    "web-ext": "^10.9.0"
+    "web-ext": "^10.10.0"
   },
   "keywords": [
     "chrome-extension",
