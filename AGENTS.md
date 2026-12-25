@@ -4,7 +4,7 @@
 
 ## 概要
 
-Clavimago — 入力した文字を QR コードにして表示する Chrome 拡張機能（Manifest V3）。説明は [README.md](README.md)、設計の正本は [DESIGN.md](DESIGN.md)。責務や境界を変えたら同じ変更で `DESIGN.md` も更新する。
+Clavimago — 入力した文字を QR コードにして表示する Chrome / Firefox 拡張機能（Manifest V3）。説明は [README.md](README.md)、設計の正本は [DESIGN.md](DESIGN.md)。責務や境界を変えたら同じ変更で `DESIGN.md` も更新する。
 
 ## コマンド
 

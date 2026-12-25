@@ -2,7 +2,7 @@
 
 ## 目的と範囲
 
-入力した文字を QR コードにして表示する Manifest V3 Chrome 拡張機能。ポップアップだけで完結し、バックグラウンド・コンテンツスクリプト・権限（permissions）・外部通信・保存処理は持たない。表示言語は Chrome の UI 言語に従い、英語（既定）・日本語・簡体字中国語・繁体字中国語・韓国語・スペイン語・フランス語・ドイツ語・ポルトガル語（ブラジル）の 9 言語を持つ。
+入力した文字を QR コードにして表示する Manifest V3 の Chrome / Firefox 拡張機能。ポップアップだけで完結し、バックグラウンド・コンテンツスクリプト・権限（permissions）・外部通信・保存処理は持たない。表示言語はブラウザーの UI 言語に従い、英語（既定）・日本語・簡体字中国語・繁体字中国語・韓国語・スペイン語・フランス語・ドイツ語・ポルトガル語（ブラジル）の 9 言語を持つ。
 
 ## 主要コンポーネント
 
@@ -11,7 +11,7 @@
 | `manifest.json` | `action.default_popup` と `__MSG_*__` の名前・説明を定義する。`default_locale` は `en`。アイコン（16・48・128）は `icons/icon-*.png` を `icons` と `action.default_icon` に設定する（PNG は `icons/icon.svg` から `bun run generate-icons` で生成）。 |
 | `_locales/<locale>/messages.json` | 拡張の名前・説明、ポップアップの文言、エラー文言、共通キー（`kagayoiSupportContact` / `kagayoiSupportRate`）。9 言語でキー集合と順序を揃える。 |
 | `src/shared/ui-localizer.js` | Kagayoi.Support が正本の共通ローカライザの逐語コピー（編集しない）。`<html lang>` の設定と `data-i18n` の置換を担う。 |
-| `src/popup/` | 入力欄・「作成」（Ctrl+Enter）「消去」ボタン・QR 表示・エラー表示・注意書き。`Localizer` が文言を置換し、QR は白地に黒の整数倍描画で 248px 四方に出す。配色はライト／ダークをカスタムプロパティで切り替え、インラインスクリプトは使わない。詳細は [docs/design/popup-ui.md](docs/design/popup-ui.md)。 |
+| `src/popup/` | 入力欄・「作成」（Ctrl+Enter）「消去」ボタン・QR 表示・エラー表示・注意書き。`Localizer` が文言を置換する。作成時に入力の前後の空白・改行を取り除いて入力欄へ書き戻し（空白だけなら `errorEmpty`。`qr.js` は渡された文字をそのまま扱う）、QR は白地に黒の整数倍描画で 248px 四方に出す。配色はライト／ダークをカスタムプロパティで切り替え、インラインスクリプトは使わない。詳細は [docs/design/popup-ui.md](docs/design/popup-ui.md)。 |
 | `webstore/` | ストア掲載文（`store-listing*.txt`）と、vitrina によるストア画像の生成設定（`store-assets.json`・`store-assets.steps.mjs`）。配布物には含めない。 |
 | `manifest.firefox.json`・`scripts/Build-Firefox.mjs`・`scripts/Publish-Amo.*` | Firefox 版（gecko id・Firefox 142+・`data_collection_permissions: none`）。`Build-Firefox.mjs` が `firefox-build/` を作り、`publish.yml` の `publish-firefox` job が AMO へ提出する。ソースは Chrome と共有。 |
 | `scripts/Publish-Cws.ps1` ほか | Chrome ウェブストアへの公開処理（`CwsPublisher.cs`・`Test-PublishCws.ps1`）。`publish.yml`（タグでアップロード）と `cws-submit.yml`（手動で申請）が使う。 |

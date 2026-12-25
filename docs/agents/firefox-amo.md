@@ -17,11 +17,9 @@ bun --bun run build:firefox
 bun --bun run web-ext lint --source-dir=firefox-build
 ```
 
-## 初回 AMO 登録
+## AMO への提出
 
-AMO slug: `clavimago`（2026-12-12 に API で初回登録済み、AMO ID 3162606）。
-
-初回は https://addons.mozilla.org/developers/ の「Submit a New Add-on」から、検証済み Firefox XPI をアップロードして登録する。GUID は `{aa31e4ed-8e66-4c21-a851-89a1b172becd}` を維持し、categories は `other`、license は MIT とする。PowerShell publisher は登録済み GUID への新 version 提出専用で、未登録の 404 では停止する。初回完了後は CI の `publish-firefox` job が新 version の提出を担う（secrets `AMO_JWT_ISSUER` / `AMO_JWT_SECRET`）。人手レビューの承認・公開は CI 成功と区別する。
+AMO に登録済み（slug `clavimago`、AMO ID 3162606、categories は `other`、license は MIT）。新 version は CI の `publish-firefox` job が提出する（secrets `AMO_JWT_ISSUER` / `AMO_JWT_SECRET`）。PowerShell publisher は登録済み GUID への新 version 提出専用で、未登録の 404 では停止する。人手レビューの承認・公開は CI 成功と区別する。
 
 ## 掲載情報の更新
 

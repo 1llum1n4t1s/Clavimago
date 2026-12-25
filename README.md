@@ -4,9 +4,9 @@
 
 ## 機能
 
-- 複数行の文字を入力して「作成」を押す（Ctrl+Enter でも可）と、読み取りやすい大きさ・余白付きの QR コードを表示します。
+- 複数行の文字を入力して「作成」を押す（Ctrl+Enter でも可）と、読み取りやすい大きさ・余白付きの QR コードを表示します。入力の前後の空白・改行は取り除いてから作成し、入力欄にも反映します。
 - 「消去」で入力と QR コードを消します。
-- 入力が空のときや、文字が長すぎて QR にできないときはエラーを表示します。
+- 入力が空（空白や改行だけを含む）のときや、文字が長すぎて QR にできないときはエラーを表示します。
 - 日本語を含む文字は UTF-8 で QR にします。
 - 入力した文字は保存せず、外部への通信も行いません。権限（permissions）は不要です。
 - 表示は日本語・英語・簡体字中国語・繁体字中国語・韓国語・スペイン語・フランス語・ドイツ語・ポルトガル語（ブラジル）の9言語で、ブラウザーの表示言語に合わせます（既定は英語）。
@@ -44,7 +44,7 @@ bun --bun run test
 
 ## 配布
 
-Chrome ウェブストアへの配布は、`main` へ push したあと同じ commit に軽量タグ `vx.y.z` を付けて push すると、GitHub Actions の `publish.yml` が検証済み ZIP を下書きとしてアップロードします。審査への申請は、Dashboard で掲載画像を整えた後に `cws-submit.yml` を手動で実行して行います。ストア掲載用の画像は `bun --bun run generate-screenshots` で `webstore/images/` へ生成します（9 言語×3 枚とタイル 2 枚）。同じタグで `publish-firefox` job が Firefox 用 XPI を検証して AMO へ新 version として提出します（初回登録のみ AMO Developer Hub で手動）。
+Chrome ウェブストアへの配布は、`main` へ push したあと同じ commit に軽量タグ `vx.y.z` を付けて push すると、GitHub Actions の `publish.yml` が検証済み ZIP を下書きとしてアップロードします。審査への申請は、Dashboard で掲載画像を整えた後に `cws-submit.yml` を手動で実行して行います。ストア掲載用の画像は `bun --bun run generate-screenshots` で `webstore/images/` へ生成します（9 言語×3 枚とタイル 2 枚）。同じタグで `publish-firefox` job が Firefox 用 XPI を検証して AMO へ新 version として提出します。
 
 ## 構成
 
