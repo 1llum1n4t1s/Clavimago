@@ -55,6 +55,7 @@ Localizer.applyDocumentLang();
     errorEl.hidden = true;
     clearQr();
     try {
+      input.value = input.value.trim();
       const matrix = createQrMatrix(input.value);
       drawQr(matrix);
       placeholder.hidden = true;
