@@ -8,6 +8,7 @@
   --text-2: #4a525c;
   --muted: #6b7380;
   --hairline: rgba(27, 31, 36, .10);
+  --control-border: #7f8792;
   --card: var(--surface-2);
   --accent: #1a5fd0;
   --accent-hover: #1550b3;
@@ -23,6 +24,7 @@
     --text-2: #b4bac2;
     --muted: #9aa1ab;
     --hairline: rgba(236, 238, 241, .14);
+    --control-border: #6f7782;
     --card: var(--surface);
     --accent: #2f6fe0;
     --accent-hover: #2a64cc;
@@ -40,36 +42,51 @@
 :root:lang(ko) {
   --sans: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
 }
-body { width: 360px; margin: 0; padding: 16px; box-sizing: border-box; font: 400 14px var(--sans); color: var(--text); background: var(--bg); }
-.brand { margin: 0 0 8px; font-size: 16px; font-weight: 500; line-height: 24px; color: var(--text); }
-.note { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; padding: 8px 12px; background: var(--surface-2); border-radius: 10px; font-size: 12px; line-height: 16px; color: var(--text-2); word-break: auto-phrase; }
-.note:lang(ko) { word-break: keep-all; }
+body { width: 360px; margin: 0; padding: 12px 16px; box-sizing: border-box; font: 400 14px var(--sans); color: var(--text); background: var(--bg); }
+[hidden] { display: none !important; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 28px; margin: 0 0 4px; }
+.brand { font-size: 16px; font-weight: 500; line-height: 24px; color: var(--text); }
+label { display: block; margin: 0 0 4px; font-size: 13px; line-height: 20px; color: var(--text-2); }
+.note { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 0; font-size: 12px; line-height: 16px; color: var(--text-2); word-break: auto-phrase; }
+/* 空のときも display: none にしない（role="status" の要素が後から現れると、読み上げられないことがある） */
+.status { margin: 0; font-size: 12px; line-height: 16px; color: var(--text); word-break: auto-phrase; }
+.status:not(:empty) { margin-top: 8px; }
+.note:lang(ko), .status:lang(ko), .error:lang(ko) { word-break: keep-all; }
 .icon { flex: none; color: var(--muted); }
-textarea { display: block; width: 100%; min-height: 96px; box-sizing: border-box; resize: vertical; font: inherit; line-height: 20px; padding: 12px; color: var(--text); background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: var(--shadow); transition: border-color 160ms; }
-textarea::placeholder { color: var(--muted); }
-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+textarea { display: block; width: 100%; min-height: 86px; box-sizing: border-box; resize: vertical; font: inherit; line-height: 20px; padding: 12px; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 12px; box-shadow: var(--shadow); transition: border-color 160ms; }
+/* 透明の outline は、強制カラーモード（box-shadow が消える）でフォーカスを見せるため */
+textarea:focus { outline: 2px solid transparent; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .buttons { display: flex; gap: 8px; margin: 8px 0 12px; }
-button { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; min-width: 96px; font: 500 14px var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; cursor: pointer; transition: background-color 120ms, border-color 120ms, color 120ms; }
+button { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; min-width: 96px; font: 500 14px var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 10px; cursor: pointer; transition: background-color 120ms, border-color 120ms, color 120ms; }
 button:hover { background: var(--surface-2); }
+button.small { height: 28px; min-width: 0; padding: 0 12px; font-size: 13px; border-radius: 8px; }
 button.primary { flex: 1; min-width: 0; padding: 0 12px; white-space: nowrap; color: #fff; background: var(--accent); border-color: var(--accent); }
 button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .keys { margin-left: 8px; white-space: nowrap; }
-kbd { display: inline-block; padding: 0 4px; font: 400 12px/16px var(--sans); background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .32); border-radius: 4px; }
+kbd { display: inline-block; padding: 0 4px; font: 400 12px/16px var(--sans); border: 1px solid rgba(255, 255, 255, .5); border-radius: 4px; }
 kbd + kbd { margin-left: 4px; }
-.error { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; font-size: 13px; line-height: 20px; color: var(--error); }
+.error { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; font-size: 13px; line-height: 20px; color: var(--error); word-break: auto-phrase; }
 .error .icon { margin-top: 2px; color: inherit; }
-.error[hidden], canvas[hidden], .placeholder[hidden] { display: none; }
-/* QR 表示域: QR（248px 四方）+ 上下左右 24px（四隅のかぎは inset 4・長さ 16 で QR に重ならない）。QR がないときは 160px。 */
+/* QR 表示域: QR（248px 四方）+ 上下左右 24px（四隅のかぎは inset 8・長さ 16 で QR に重ならない）。QR がないときは 160px。
+   文字を変えて QR を隠したときは、入力中に高さが動かないよう QR があるときの高さを保つ。 */
 .qr-card { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 160px; padding: 24px; background: var(--card); border: 1px solid var(--hairline); border-radius: 16px; box-shadow: var(--shadow); }
+.qr-card.keep { min-height: 298px; }
 .corner { position: absolute; width: 16px; height: 16px; border: 0 solid var(--muted); border-radius: 2px; pointer-events: none; }
-.corner.tl { top: 4px; left: 4px; border-top-width: 2px; border-left-width: 2px; }
-.corner.tr { top: 4px; right: 4px; border-top-width: 2px; border-right-width: 2px; }
-.corner.bl { bottom: 4px; left: 4px; border-bottom-width: 2px; border-left-width: 2px; }
-.corner.br { bottom: 4px; right: 4px; border-bottom-width: 2px; border-right-width: 2px; }
-.placeholder { margin: 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--muted); }
-/* 表示は常に 248px 四方。canvas はその実ピクセル数以上（モジュールが整数ピクセル）で描く。 */
+.corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+.corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+.corner.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+.corner.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+.placeholder { margin: 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--text-2); }
+/* 通常の表示は常に 248px 四方。canvas はその実ピクセル数ちょうど（モジュールが整数ピクセル）で描く。 */
 canvas { display: block; width: 248px; height: 248px; image-rendering: pixelated; animation: qr-in 160ms cubic-bezier(.2, .8, .2, 1); }
+/* 大きく表示: 入力欄を隠し、popup の高さ上限 600px に収まる大きさで QR を出す（等倍の画面でも最大の型番でモジュールが 2px になる）。 */
+.when-large, .large .when-normal, .large .input-only { display: none; }
+.large .when-large { display: inline; }
+body.large { width: 480px; }
+.large .qr-card { padding: 0; border: 0; border-radius: 4px; box-shadow: none; }
+.large .corner { display: none; }
+.large canvas { width: 448px; height: 448px; border-radius: 4px; }
 @keyframes qr-in {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }

@@ -8,21 +8,27 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header class="brand">Clavimago</header>
-  <div class="note">
-    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-    <span data-i18n="noteText">The iPhone camera sends the text of a non-URL QR code to a web search when tapped.</span>
-  </div>
-  <textarea id="text" rows="4" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Text for the QR code" autofocus></textarea>
-  <div class="buttons">
+  <header>
+    <span class="brand">Clavimago</span>
+    <button id="size" type="button" class="small" hidden><span class="when-normal" data-i18n="enlargeButton">Enlarge</span><span class="when-large" data-i18n="shrinkButton">Back to normal size</span></button>
+  </header>
+  <label class="input-only" for="text" data-i18n="inputLabel">Text for the QR code</label>
+  <textarea id="text" class="input-only" rows="3" autofocus></textarea>
+  <div class="buttons input-only">
     <button id="create" type="button" class="primary" aria-keyshortcuts="Control+Enter"><span data-i18n="createButton">Create</span><span class="keys" aria-hidden="true"><kbd data-i18n="keyCtrl">Ctrl</kbd><kbd data-i18n="keyEnter">Enter</kbd></span></button>
     <button id="clear" type="button" data-i18n="clearButton">Clear</button>
+    <button id="undo" type="button" data-i18n="undoButton" hidden>Undo</button>
   </div>
   <p id="error" class="error" role="alert" hidden><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span id="error-text"></span></p>
-  <div class="qr-card">
+  <div id="qr-card" class="qr-card">
     <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
     <p id="qr-placeholder" class="placeholder" data-i18n="qrPlaceholder">Your QR code appears here</p>
-    <canvas id="qr" hidden></canvas>
+    <canvas id="qr" role="img" data-i18n-attr="aria-label:qrLabel" aria-label="QR code" hidden></canvas>
+  </div>
+  <p id="status" class="status" role="status"></p>
+  <div id="note" class="note" hidden>
+    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <span data-i18n="noteText">The iPhone camera sends non-URL text to a web search. To receive the text as is, use a QR reader app.</span>
   </div>
   <script src="../vendor/qrcode.js"></script>
   <script src="../shared/qr.js"></script>
