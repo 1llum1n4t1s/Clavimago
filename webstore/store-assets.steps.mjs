@@ -30,12 +30,12 @@ async function loadInLocale({ page, locale, session }) {
   await page.reload({ waitUntil: "load" });
   const tag = locale.replace("_", "-");
   const state = await page.evaluate(async (lang) => {
-    // 字形はロケールの lang で選ばせる（popup.html は lang="ja" 固定のため、撮影では実利用の言語に合わせる）
+    // 字形はロケールの lang で選ばせる（popup はブラウザーの UI 言語を lang に付けるため、撮影ロケールに合わせ直す）
     document.documentElement.lang = lang;
     await document.fonts.ready;
-    return { create: document.querySelector("#create [data-i18n='createButton']").textContent, clear: document.getElementById("clear").textContent, placeholder: document.getElementById("text").placeholder };
+    return { create: document.querySelector("#create [data-i18n='createButton']").textContent, clear: document.getElementById("clear").textContent, label: document.querySelector("label[for='text']").textContent };
   }, tag);
-  if (state.create !== flat.createButton || state.clear !== flat.clearButton || state.placeholder !== flat.inputPlaceholder) {
+  if (state.create !== flat.createButton || state.clear !== flat.clearButton || state.label !== flat.inputLabel) {
     throw new Error(`popup の文言が ${locale} になっていません: ${JSON.stringify(state)}`);
   }
 }
