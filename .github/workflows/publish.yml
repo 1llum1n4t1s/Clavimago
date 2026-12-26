@@ -171,7 +171,7 @@ jobs:
           set -euo pipefail
           version=$(grep -oP '(?<="version": ")[^"]+' manifest.firefox.json)
           chrome_version=$(grep -oP '(?<="version": ")[^"]+' manifest.json)
-          pkg_version=$(bun -p "require('./package.json').version")
+          pkg_version=$(grep -oP '(?<="version": ")[^"]+' package.json)
           [[ "$version" == "$chrome_version" && "$version" == "$pkg_version" ]] || { echo "::error::manifest.firefox.json ($version)・manifest.json ($chrome_version)・package.json ($pkg_version) の版が一致しません"; exit 1; }
           [[ "$GITHUB_REF_TYPE" == tag ]] || { echo "::error::タグ以外では配信しません: $GITHUB_REF"; exit 1; }
           [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "::error::版タグ v<x.y.z> の形ではありません: $GITHUB_REF_NAME"; exit 1; }
